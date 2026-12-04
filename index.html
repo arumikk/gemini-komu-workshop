@@ -30,6 +30,16 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding
 ul{margin:6px 0;padding-left:22px}a{color:#0e7490}.btn{display:inline-block;background:#0f766e;color:#fff!important;text-decoration:none;border-radius:8px;padding:6px 14px;font-size:14px}
 input[type=text],textarea{width:100%;font:inherit;border:1px solid #94a3b8;border-radius:8px;padding:6px 10px}
 .foot{margin-top:30px;font-size:13px;color:#64748b;text-align:center}
+.q>div{flex:1;min-width:0}
+.poll{margin:12px 0}
+.po{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 34px;gap:10px;align-items:center;margin:6px 0}
+button.pb{background:#fff;color:#0f766e;border:2px solid #0f766e;text-align:left;padding:8px 12px;font-size:15px;line-height:1.4}
+.po.me button.pb{background:#0f766e;color:#fff}
+.bar{height:24px;background:#e2e8f0;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#14b8a6;transition:width .4s}
+.cnt{font-weight:700;text-align:right}
+.pm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#64748b;margin-top:6px}
+button.sm{font-size:12px;padding:2px 10px}.ps{color:#b91c1c}
+.poll.s .po{grid-template-columns:64px minmax(0,1fr) 30px;margin:4px 0}.poll.s button.pb{text-align:center;font-size:18px;padding:2px 8px}.poll.s .bar{height:18px}
 @media print{button{display:none}}
 
 html{scroll-behavior:smooth}.w{max-width:980px}
@@ -69,8 +79,10 @@ html{scroll-behavior:smooth}.w{max-width:980px}
 <h2>④ 今日ずっと守る「3つの約束」</h2>
 <div class="grid"><div class="card r"><h3><span class="num">1</span>個人情報は入れない</h3><p>名前・成績・健康・相談内容は入れない。「Aさん」等に置き換える</p></div><div class="card y"><h3><span class="num">2</span>出てきたら必ず確認</h3><p>日付・数・固有名詞・表現を、先生の目でチェックする</p></div><div class="card b"><h3><span class="num">3</span>決めるのは先生</h3><p>AIはあくまで道具。最終判断と責任は人が持つ</p></div></div>
 </section><section id="work0" class="sec"><div class="hero"><span class="k">WORK 0｜2分</span><h1>いまの生成AIとの距離感は？</h1><p>アイスブレイク</p></div>
-<div class="grid"><div class="card "><h3>A　毎日の相棒</h3><p>ほぼ毎日なにかに使っている</p></div><div class="card "><h3>B　ときどき</h3><p>週に何回か、必要なときに使う</p></div><div class="card "><h3>C　お試し程度</h3><p>1〜2回さわったことがある</p></div><div class="card "><h3>D　これから</h3><p>まだ使ったことがない</p></div></div>
-<div style="display:grid;gap:10px"><div class="card"><span class="num">1</span>A〜Dで手を挙げる（会場の分布を見る）</div><div class="card"><span class="num">2</span>隣の人と30秒ずつ：「AIに頼んでみたい仕事」を1つ話す</div></div>
+<p>いちばん近いものを、ボタンで選んでください。（選び直しもできます）</p>
+<div class="poll " data-q="work0"><div class="po" data-o="A"><button class="pb" onclick="pVote(this)"><b>A　毎日の相棒</b><br><small>ほぼ毎日なにかに使っている</small></button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="B"><button class="pb" onclick="pVote(this)"><b>B　ときどき</b><br><small>週に何回か、必要なときに使う</small></button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="C"><button class="pb" onclick="pVote(this)"><b>C　お試し程度</b><br><small>1〜2回さわったことがある</small></button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="D"><button class="pb" onclick="pVote(this)"><b>D　これから</b><br><small>まだ使ったことがない</small></button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="pm"><span class="tot">回答 0 人</span><button class="g sm" onclick="pReset(this)">リセット（先生用）</button><span class="ps"></span></div></div>
+<div class="pm"><button class="g sm" onclick="pResetAll(this)">すべての集計をリセット（先生用）</button></div>
+<div style="display:grid;gap:10px"><div class="card"><span class="num">1</span>A〜Dのボタンを押す（会場の分布が出ます）</div><div class="card"><span class="num">2</span>隣の人と30秒ずつ：「AIに頼んでみたい仕事」を1つ話す</div></div>
 </section><section id="work2" class="sec"><div class="hero"><span class="k">WORK 2｜14分</span><h1>プロンプトを比べる</h1><p>「雑な一文」と「4つの要素」で、答えがどう変わるか体験します</p></div>
 <h2>前半（4分）まずは「雑に」頼んでみよう</h2>
 <div style="display:grid;gap:10px"><div class="card"><span class="num">1</span><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>（gemini.google.com）を開く</div><div class="card"><span class="num">2</span>下の一文をそのまま入れて送信</div><div class="card"><span class="num">3</span>結果を眺める：このまま使える？ 何が足りない？</div></div>
@@ -112,13 +124,14 @@ html{scroll-behavior:smooth}.w{max-width:980px}
 <p>管理職の先生にこそおすすめ。プロンプト例は「事例集｜校務③」にあります。</p>
 </section><section id="work56" class="sec"><div class="hero"><span class="k">WORK 5・6｜12分</span><h1>OK／NGジャッジと、一歩宣言</h1><p>判断の決め手は「3つのゲート」。そして、明日の「小さな一歩」を決めましょう</p></div>
 <h2>WORK 5｜この使い方、OK？ NG？（グループで判断・3分）</h2>
-<p>指で ○・△・× を出してから、答えを確認しましょう。</p>
+<p>○・△・× のボタンで答えを選んでから、「答えを見る」で確認しましょう。（集計がリアルタイムで出ます）</p>
 <div style="display:grid;gap:10px">
-<div class="card"><div class="q"><span class="num">A</span><div><p style="margin:0">公開済みの行事要項をNotebookに入れて、要点を整理する</p><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">○</span>　公開資料で、出力を人が確認できる</div></div></div></div>
-<div class="card"><div class="q"><span class="num">B</span><div><p style="margin:0">児童の実名と成績を入れて、通知表の所見の文案をつくる</p><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">×</span>　実名と成績は入れない（個人情報）</div></div></div></div>
-<div class="card"><div class="q"><span class="num">C</span><div><p style="margin:0">ワークシートを3段階の難易度でつくらせ、先生が選んで直す</p><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">○</span>　たたき台はAI、選んで直すのは先生</div></div></div></div>
-<div class="card"><div class="q"><span class="num">D</span><div><p style="margin:0">AIが出した評価を、そのまま通知表に使う</p><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">×</span>　評価の判断をAIに任せている</div></div></div></div>
+<div class="card"><div class="q"><span class="num">A</span><div><p style="margin:0">公開済みの行事要項をNotebookに入れて、要点を整理する</p><div class="poll s" data-q="work5a"><div class="po" data-o="maru"><button class="pb" onclick="pVote(this)">○</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="sankaku"><button class="pb" onclick="pVote(this)">△</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="batsu"><button class="pb" onclick="pVote(this)">×</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="pm"><span class="tot">回答 0 人</span><button class="g sm" onclick="pReset(this)">リセット（先生用）</button><span class="ps"></span></div></div><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">○</span>　公開資料で、出力を人が確認できる</div></div></div></div>
+<div class="card"><div class="q"><span class="num">B</span><div><p style="margin:0">児童の実名と成績を入れて、通知表の所見の文案をつくる</p><div class="poll s" data-q="work5b"><div class="po" data-o="maru"><button class="pb" onclick="pVote(this)">○</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="sankaku"><button class="pb" onclick="pVote(this)">△</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="batsu"><button class="pb" onclick="pVote(this)">×</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="pm"><span class="tot">回答 0 人</span><button class="g sm" onclick="pReset(this)">リセット（先生用）</button><span class="ps"></span></div></div><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">×</span>　実名と成績は入れない（個人情報）</div></div></div></div>
+<div class="card"><div class="q"><span class="num">C</span><div><p style="margin:0">ワークシートを3段階の難易度でつくらせ、先生が選んで直す</p><div class="poll s" data-q="work5c"><div class="po" data-o="maru"><button class="pb" onclick="pVote(this)">○</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="sankaku"><button class="pb" onclick="pVote(this)">△</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="batsu"><button class="pb" onclick="pVote(this)">×</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="pm"><span class="tot">回答 0 人</span><button class="g sm" onclick="pReset(this)">リセット（先生用）</button><span class="ps"></span></div></div><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">○</span>　たたき台はAI、選んで直すのは先生</div></div></div></div>
+<div class="card"><div class="q"><span class="num">D</span><div><p style="margin:0">AIが出した評価を、そのまま通知表に使う</p><div class="poll s" data-q="work5d"><div class="po" data-o="maru"><button class="pb" onclick="pVote(this)">○</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="sankaku"><button class="pb" onclick="pVote(this)">△</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="po" data-o="batsu"><button class="pb" onclick="pVote(this)">×</button><div class="bar"><i></i></div><span class="cnt">0</span></div><div class="pm"><span class="tot">回答 0 人</span><button class="g sm" onclick="pReset(this)">リセット（先生用）</button><span class="ps"></span></div></div><button class="g" onclick="sh(this)">答えを見る</button><div class="ans"><span class="mk">×</span>　評価の判断をAIに任せている</div></div></div></div>
 </div>
+<div class="pm"><button class="g sm" onclick="pResetAll(this)">すべての集計をリセット（先生用）</button></div>
 <h2>判断の決め手「3つのゲート」</h2>
 <div class="grid"><div class="card r"><h3><span class="num">1</span>入れてよい情報か</h3><p>個人情報・非公開情報を入れていないか</p></div><div class="card y"><h3><span class="num">2</span>AIに向く仕事か</h3><p>たたき台づくりか？ 評価や判断を任せていないか？</p></div><div class="card b"><h3><span class="num">3</span>人が確認できるか</h3><p>根拠と出力を先生の目で確かめられるか</p></div></div>
 <h2>WORK 6｜明日からの「小さな一歩」を宣言しよう（5分）</h2>
@@ -188,4 +201,28 @@ function cp(b){var t=b.parentNode.querySelector('pre').innerText;var d=function(
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){fb(t,d)})}else{fb(t,d)}}
 function fb(t,d){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){};document.body.removeChild(a);d()}
 function sh(b){var a=b.parentNode.querySelector('.ans');a.classList.toggle('show');b.textContent=a.classList.contains('show')?'答えをかくす':'答えを見る'}
+
+var API="https://script.google.com/macros/s/AKfycbw6fxMuOJhAvQeRBIb-JbpVoKIE3Saoa4eA6H70tSrtNJGV1ryxDOl2b2CnMY6_Rsid/exec";
+var CID='',MEM={};try{CID=localStorage.getItem('cid')||'';if(!CID){CID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('cid',CID)}}catch(x){}
+if(!CID)CID=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+function ld(q){try{var v=localStorage.getItem('v_'+q);if(v)return JSON.parse(v)}catch(x){}return MEM[q]||null}
+function sv(q,v){MEM[q]=v;try{if(v)localStorage.setItem('v_'+q,JSON.stringify(v));else localStorage.removeItem('v_'+q)}catch(x){}}
+function st(P,m){var s=P.querySelector('.ps');if(s)s.textContent=m||''}
+function call(p){return fetch(API+'?'+p).then(function(r){return r.json()})}
+function render(P,d){var q=P.getAttribute('data-q'),my=ld(q);if(my&&my.e!==d.epoch){my=null;sv(q,null)}
+var tot=d.total||0;P.querySelectorAll('.po').forEach(function(r){var o=r.getAttribute('data-o'),n=(d.counts&&d.counts[o])||0;r.querySelector('.cnt').textContent=n;r.querySelector('.bar i').style.width=(tot?Math.round(n*100/tot):0)+'%';r.classList.toggle('me',!!my&&my.o===o)});
+P.querySelector('.tot').textContent='回答 '+tot+' 人'}
+function pGet(P){if(!API){st(P,'集計サーバー未設定');return}call('a=get&q='+P.getAttribute('data-q')).then(function(d){if(d.ok){render(P,d);st(P,'')}}).catch(function(){st(P,'通信できません')})}
+function pVote(b){var P=b.closest('.poll'),o=b.closest('.po').getAttribute('data-o'),q=P.getAttribute('data-q');if(!API){st(P,'集計サーバー未設定');return}
+P.querySelectorAll('.po').forEach(function(r){r.classList.toggle('me',r.getAttribute('data-o')===o)});
+call('a=vote&q='+q+'&u='+encodeURIComponent(CID)+'&o='+encodeURIComponent(o)).then(function(d){if(d.ok){sv(q,{o:o,e:d.epoch});render(P,d);st(P,'')}else st(P,'送信できませんでした')}).catch(function(){st(P,'通信できません')})}
+function pin(){var p='';try{p=sessionStorage.getItem('pin')||''}catch(x){}if(!p){p=prompt('先生用のPIN（4けた）を入力してください')||''}return p}
+function badPin(P){try{sessionStorage.removeItem('pin')}catch(x){}st(P,'PINがちがいます')}
+function pReset(b){var P=b.closest('.poll'),p=pin();if(!p)return;if(!confirm('この集計をリセットします。よろしいですか？'))return;
+call('a=reset&q='+P.getAttribute('data-q')+'&pin='+encodeURIComponent(p)).then(function(d){if(d.ok){try{sessionStorage.setItem('pin',p)}catch(x){}sv(P.getAttribute('data-q'),null);render(P,d);st(P,'')}else badPin(P)}).catch(function(){st(P,'通信できません')})}
+function pResetAll(b){var p=pin();if(!p)return;if(!confirm('すべての集計（アイスブレイク・ジャッジ）をリセットします。よろしいですか？'))return;
+call('a=resetall&pin='+encodeURIComponent(p)).then(function(d){if(d.ok){try{sessionStorage.setItem('pin',p)}catch(x){}document.querySelectorAll('.poll').forEach(function(P){sv(P.getAttribute('data-q'),null);pGet(P)})}else{try{sessionStorage.removeItem('pin')}catch(x){}alert('PINがちがいます')}}).catch(function(){alert('通信できません')})}
+(function(){var all=[].slice.call(document.querySelectorAll('.poll'));if(!all.length)return;var vis=new Set();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!vis.has(e.target))pGet(e.target);vis.add(e.target)}else vis.delete(e.target)})},{rootMargin:'100px'});all.forEach(function(P){io.observe(P)})}else{all.forEach(function(P){vis.add(P);pGet(P)})}
+setInterval(function(){if(document.hidden)return;vis.forEach(function(P){if(P.offsetParent!==null)pGet(P)})},8000)})();
 </script></body></html>
